@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diet consultation form</title>
+<meta name="claude:search" content="A six-step diet consultation form written entirely in Urdu for a Pakistani clinical dietitian. Clients enter health details, reports and eating habits, then send the answers to the dietitian on WhatsApp. Right-to-left layout for phones, stores nothing on a server. Also known as a patient intake form or client questionnaire.">
+<style>
+:root{
+  /* Layout: single calm right-to-left column, one step at a time, large tap targets for phone use */
+  --bg:#f3f8f6; --surface:#ffffff; --fg:#14302c; --muted:#5a726d; --line:#d3e2de;
+  --brand:#0f5c55; --brand-fg:#ffffff; --brand-soft:#dff0ec; --accent:#c77d0a; --warn-bg:#fff4dc; --warn-fg:#6b4300; --bad:#b3261e;
+  --font-ur:"Noto Nastaliq Urdu","Noto Naskh Arabic","Jameel Noori Nastaleeq","Segoe UI",Tahoma,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1917; --surface:#13251f; --fg:#e4f1ee; --muted:#9bb5af; --line:#244039;
+  --brand:#4cc2b2; --brand-fg:#06201c; --brand-soft:#17382f; --accent:#f0b050; --warn-bg:#3a2d12; --warn-fg:#f6dfae; --bad:#ff8a80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1917; --surface:#13251f; --fg:#e4f1ee; --muted:#9bb5af; --line:#244039;
+  --brand:#4cc2b2; --brand-fg:#06201c; --brand-soft:#17382f; --accent:#f0b050; --warn-bg:#3a2d12; --warn-fg:#f6dfae; --bad:#ff8a80; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-ur);font-size:16px;line-height:2.1;
+  padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header h1{font-size:1.5rem;line-height:1.9;margin:0 0 4px;font-weight:700;text-wrap:balance}
+header p{margin:0;color:var(--muted)}
+.who{font-size:1rem;color:var(--brand);font-weight:700;margin-bottom:2px}
+.alert{background:var(--warn-bg);color:var(--warn-fg);border-radius:10px;padding:8px 14px;font-size:.95rem;line-height:2.1}
+.progress{display:flex;flex-direction:column;gap:4px}
+.progress .lbl{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s;margin-inline-start:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.step h2{font-size:1.2rem;margin:0 0 12px;font-weight:700;line-height:2}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:16px;min-width:0}
+.field:last-child{margin-bottom:0}
+.row{display:flex;gap:12px}
+.row>.field{flex:1}
+.field>label,.field>legend,legend{font-weight:700;font-size:1rem;padding:0}
+.hint{font-weight:400;color:var(--muted);font-size:.85rem}
+fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+input[type=text],input[type=number],input[type=tel],textarea{
+  width:100%;font:inherit;line-height:1.9;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}
+input[type=number],input[type=tel]{direction:ltr;text-align:right}
+textarea{min-height:110px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.opt input:focus-visible+span,button:focus-visible,a.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:block;padding:6px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:.95rem;min-height:46px;line-height:2.1}
+.opt input:checked+span{background:var(--brand-soft);border-color:var(--brand);font-weight:700}
+.err{color:var(--bad);font-size:.9rem;line-height:1.9}
+.bad input[type=text],.bad input[type=number],.bad input[type=tel],.bad textarea{border-color:var(--bad)}
+.bmi{background:var(--brand-soft);border-radius:10px;padding:6px 14px;font-size:.95rem}
+.nav{display:flex;gap:10px;margin-top:18px}
+button,a.btn{font:inherit;font-weight:700;border-radius:10px;padding:8px 18px;min-height:50px;cursor:pointer;border:1.5px solid var(--brand);text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center;line-height:2}
+.primary{background:var(--brand);color:var(--brand-fg);flex:1}
+.ghost{background:transparent;color:var(--brand)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.consent input{width:22px;height:22px;margin-top:14px;flex:none}
+.done h2{margin:0 0 4px}
+.preview{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.9rem;line-height:2;max-height:280px;overflow:auto}
+.stack{display:flex;flex-direction:column;gap:10px}
+.note{font-size:.85rem;color:var(--muted)}
+.toast{color:var(--brand);font-weight:700;min-height:1.6em}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+
+</head>
+<body>
+<div class="wrap" dir="rtl" lang="ur">
+  <header>
+    <div class="who">ڈائٹیشن محمد حماد</div>
+    <h1>غذائی مشاورت فارم</h1>
+    <p>شوگر، فیٹی لیور، کولیسٹرول اور وزن کے لیے ذاتی اردو ڈائٹ پلان۔ فارم 3 سے 4 منٹ میں بھرا جاتا ہے۔</p>
+  </header>
+  <div class="alert"><b>ہنگامی صورتحال؟</b> سینے میں درد، بے ہوشی، شوگر بہت زیادہ یا بہت کم ہونا، یا مسلسل الٹیاں ہوں تو فارم نہ بھریں۔ فوراً ڈاکٹر یا ایمرجنسی سے رابطہ کریں۔</div>
+
+  <div class="progress" aria-live="polite">
+    <div class="lbl"><span id="stepLbl">مرحلہ 1 از 6</span><span id="stepName">آپ کے بارے میں</span></div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+
+  <form id="f" class="card" novalidate>
+    <!-- STEP 1 -->
+    <div class="step" data-name="آپ کے بارے میں">
+      <h2>آپ کے بارے میں</h2>
+      <div class="field"><label for="name">پورا نام</label><input id="name" type="text" required autocomplete="name"><div class="err" hidden></div></div>
+      <div class="field"><label for="age">عمر (سال)</label><input id="age" type="number" inputmode="numeric" min="1" max="120" required><div class="err" hidden></div></div>
+      <fieldset class="field" data-group="radio"><legend>جنس</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="gender" value="مرد"><span>مرد</span></label><label class="opt"><input type="radio" name="gender" value="عورت"><span>عورت</span></label></div><div class="err" hidden></div></fieldset>
+      <div class="field"><label for="city">شہر اور ملک <span class="hint">(مثال: ملتان، پاکستان)</span></label><input id="city" type="text" required autocomplete="address-level2"><div class="err" hidden></div></div>
+      <div class="field"><label for="phone">دوسرا رابطہ نمبر <span class="hint">(اختیاری، اگر واٹس ایپ نمبر سے مختلف ہو)</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step" data-name="مسئلہ اور مقصد" hidden>
+      <h2>آپ کا مسئلہ اور مقصد</h2>
+      <fieldset class="field" data-group="check"><legend>کس مسئلے کے لیے پلان چاہیے؟ <span class="hint">(ایک سے زیادہ چن سکتے ہیں)</span></legend>
+        <div class="opts" data-name="concern">
+          <label class="opt"><input type="checkbox" value="شوگر (ذیابیطس)"><span>شوگر (ذیابیطس)</span></label>
+          <label class="opt"><input type="checkbox" value="فیٹی لیور"><span>فیٹی لیور</span></label>
+          <label class="opt"><input type="checkbox" value="زیادہ کولیسٹرول / ٹرائی گلیسرائیڈز"><span>زیادہ کولیسٹرول / ٹرائی گلیسرائیڈز</span></label>
+          <label class="opt"><input type="checkbox" value="وزن کم کرنا"><span>وزن کم کرنا</span></label>
+          <label class="opt"><input type="checkbox" value="وزن بڑھانا"><span>وزن بڑھانا</span></label>
+          <label class="opt"><input type="checkbox" value="کچھ اور"><span>کچھ اور</span></label>
+        </div><div class="err" hidden></div></fieldset>
+      <div class="field"><label for="goal">آپ کیا حاصل کرنا چاہتے ہیں؟ <span class="hint">(مثال: 8 کلو وزن کم کرنا، شوگر قابو میں رکھنا)</span></label><textarea id="goal" required maxlength="300"></textarea><div class="err" hidden></div></div>
+      <fieldset class="field" data-group="radio"><legend>یہ مسئلہ کتنے عرصے سے ہے؟</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="duration" value="6 ماہ سے کم"><span>6 ماہ سے کم</span></label><label class="opt"><input type="radio" name="duration" value="6 ماہ سے 2 سال"><span>6 ماہ سے 2 سال</span></label><label class="opt"><input type="radio" name="duration" value="2 سال سے زیادہ"><span>2 سال سے زیادہ</span></label><label class="opt"><input type="radio" name="duration" value="معلوم نہیں"><span>معلوم نہیں</span></label></div><div class="err" hidden></div></fieldset>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step" data-name="قد اور وزن" hidden>
+      <h2>قد اور وزن</h2>
+      <div class="row"><div class="field"><label for="feet">قد: فٹ <span class="hint">(مثال: 5)</span></label><input id="feet" type="number" inputmode="numeric" min="3" max="7" required><div class="err" hidden></div></div><div class="field"><label for="inches">انچ <span class="hint">(مثال: 8)</span></label><input id="inches" type="number" inputmode="numeric" min="0" max="11" required><div class="err" hidden></div></div></div>
+      <div class="field"><label for="weight">موجودہ وزن (کلو میں)</label><input id="weight" type="number" inputmode="decimal" min="20" max="250" required><div class="err" hidden></div></div>
+      <div class="field"><label for="waist">کمر کا ناپ (انچ) <span class="hint">(اختیاری)</span></label><input id="waist" type="number" inputmode="decimal" min="15" max="80"></div>
+      <div class="bmi" id="bmi" hidden></div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step" data-name="صحت کی معلومات" hidden>
+      <h2>صحت کی معلومات</h2>
+      <fieldset class="field" data-group="check"><legend>کیا ان میں سے کوئی مسئلہ ہے؟</legend>
+        <div class="opts" data-name="conditions">
+          <label class="opt"><input type="checkbox" value="بلڈ پریشر"><span>بلڈ پریشر</span></label>
+          <label class="opt"><input type="checkbox" value="تھائرائیڈ"><span>تھائرائیڈ</span></label>
+          <label class="opt"><input type="checkbox" value="گردوں کا مسئلہ"><span>گردوں کا مسئلہ</span></label>
+          <label class="opt"><input type="checkbox" value="دل کا مسئلہ"><span>دل کا مسئلہ</span></label>
+          <label class="opt"><input type="checkbox" value="حمل یا دودھ پلانا"><span>حمل / دودھ پلانا</span></label>
+          <label class="opt"><input type="checkbox" value="گاؤٹ / جوڑوں کا درد"><span>گاؤٹ / جوڑوں کا درد</span></label>
+          <label class="opt"><input type="checkbox" value="کوئی نہیں" data-none="1"><span>کوئی نہیں</span></label>
+        </div><div class="err" hidden></div></fieldset>
+      <div class="field"><label for="meds">دوائیں <span class="hint">(نام اور مقدار۔ انسولین ہو تو ضرور لکھیں۔ نہ ہو تو "کوئی نہیں" لکھیں)</span></label><textarea id="meds" required maxlength="300"></textarea><div class="err" hidden></div></div>
+      <div class="field"><label for="reports">حالیہ رپورٹس کی قدریں <span class="hint">(اختیاری: HbA1c، فاسٹنگ شوگر، ALT/SGPT، LDL، HDL، ٹرائی گلیسرائیڈز۔ رپورٹ کی تصویر واٹس ایپ پر بھیج دیں)</span></label><textarea id="reports" maxlength="300"></textarea></div>
+      <div class="field"><label for="allergy">الرجی یا جو چیز آپ نہیں کھاتے <span class="hint">(اختیاری)</span></label><input id="allergy" type="text" maxlength="120"></div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step" data-name="کھانے کی عادات" hidden>
+      <h2>کھانے کی عادات</h2>
+      <div class="field"><label for="day">عام دن کا کھانا <span class="hint">(ناشتہ، دوپہر، شام کی چائے، رات کا کھانا، اسنیکس)</span></label><textarea id="day" required maxlength="450"></textarea><div class="err" hidden></div></div>
+      <fieldset class="field" data-group="radio"><legend>دن میں کتنی چائے؟</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="tea" value="0"><span>0</span></label><label class="opt"><input type="radio" name="tea" value="1 سے 2"><span>1 سے 2</span></label><label class="opt"><input type="radio" name="tea" value="3 سے 4"><span>3 سے 4</span></label><label class="opt"><input type="radio" name="tea" value="5 یا زیادہ"><span>5 یا زیادہ</span></label></div><div class="err" hidden></div></fieldset>
+      <fieldset class="field" data-group="radio"><legend>چائے میں چینی</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="sugar" value="نہیں ڈالتے"><span>نہیں ڈالتے</span></label><label class="opt"><input type="radio" name="sugar" value="1 چمچ"><span>1 چمچ</span></label><label class="opt"><input type="radio" name="sugar" value="2 چمچ"><span>2 چمچ</span></label><label class="opt"><input type="radio" name="sugar" value="3 یا زیادہ چمچ"><span>3 یا زیادہ چمچ</span></label></div><div class="err" hidden></div></fieldset>
+      <fieldset class="field" data-group="radio"><legend>ہفتے میں باہر کا کھانا <span class="hint">(فاسٹ فوڈ، بریانی، کڑاہی)</span></legend>
+        <div class="opts"><label class="opt"><input type="radio" name="outside" value="نہیں"><span>نہیں</span></label><label class="opt"><input type="radio" name="outside" value="1 سے 2 بار"><span>1 سے 2 بار</span></label><label class="opt"><input type="radio" name="outside" value="3 سے 5 بار"><span>3 سے 5 بار</span></label><label class="opt"><input type="radio" name="outside" value="روزانہ"><span>روزانہ</span></label></div><div class="err" hidden></div></fieldset>
+      <fieldset class="field" data-group="radio"><legend>گھر میں کھانا کون بناتا ہے؟</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="cook" value="میں خود"><span>میں خود</span></label><label class="opt"><input type="radio" name="cook" value="بیوی / والدہ"><span>بیوی / والدہ</span></label><label class="opt"><input type="radio" name="cook" value="ملازمہ / باورچی"><span>ملازمہ / باورچی</span></label><label class="opt"><input type="radio" name="cook" value="باہر سے"><span>باہر سے</span></label></div><div class="err" hidden></div></fieldset>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step" data-name="آخری سوالات" hidden>
+      <h2>آخری سوالات</h2>
+      <fieldset class="field" data-group="radio"><legend>جسمانی سرگرمی</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="activity" value="بالکل نہیں"><span>بالکل نہیں</span></label><label class="opt"><input type="radio" name="activity" value="ہلکی (تھوڑی واک)"><span>ہلکی (تھوڑی واک)</span></label><label class="opt"><input type="radio" name="activity" value="درمیانی (ہفتے میں 3 سے 4 دن)"><span>درمیانی (ہفتے میں 3 سے 4 دن)</span></label><label class="opt"><input type="radio" name="activity" value="زیادہ (روزانہ)"><span>زیادہ (روزانہ)</span></label></div><div class="err" hidden></div></fieldset>
+      <fieldset class="field" data-group="radio"><legend>نیند (روزانہ کے گھنٹے)</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="sleep" value="6 سے کم"><span>6 سے کم</span></label><label class="opt"><input type="radio" name="sleep" value="6 سے 8"><span>6 سے 8</span></label><label class="opt"><input type="radio" name="sleep" value="8 سے زیادہ"><span>8 سے زیادہ</span></label></div><div class="err" hidden></div></fieldset>
+      <fieldset class="field" data-group="radio"><legend>آپ کیا چاہتے ہیں؟</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="service" value="پہلے مفت 10 منٹ کا مشورہ"><span>پہلے مفت 10 منٹ کا مشورہ</span></label><label class="opt"><input type="radio" name="service" value="ایک بار کا ڈائٹ پلان"><span>ایک بار کا ڈائٹ پلان</span></label><label class="opt"><input type="radio" name="service" value="ماہانہ رہنمائی"><span>ماہانہ رہنمائی</span></label><label class="opt"><input type="radio" name="service" value="3 ماہ کا پروگرام"><span>3 ماہ کا پروگرام</span></label><label class="opt"><input type="radio" name="service" value="ابھی معلوم نہیں"><span>ابھی معلوم نہیں</span></label></div><div class="err" hidden></div></fieldset>
+      <fieldset class="field" data-group="radio"><legend>رابطے کا بہترین وقت</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="when" value="صبح"><span>صبح</span></label><label class="opt"><input type="radio" name="when" value="دوپہر"><span>دوپہر</span></label><label class="opt"><input type="radio" name="when" value="شام"><span>شام</span></label><label class="opt"><input type="radio" name="when" value="رات"><span>رات</span></label></div><div class="err" hidden></div></fieldset>
+      <fieldset class="field" data-group="radio"><legend>آپ نے مجھے کہاں سے دیکھا؟</legend>
+        <div class="opts"><label class="opt"><input type="radio" name="source" value="فیس بک"><span>فیس بک</span></label><label class="opt"><input type="radio" name="source" value="انسٹاگرام"><span>انسٹاگرام</span></label><label class="opt"><input type="radio" name="source" value="واٹس ایپ اسٹیٹس"><span>واٹس ایپ اسٹیٹس</span></label><label class="opt"><input type="radio" name="source" value="دوست / رشتہ دار"><span>دوست / رشتہ دار</span></label><label class="opt"><input type="radio" name="source" value="ڈاکٹر / کلینک"><span>ڈاکٹر / کلینک</span></label><label class="opt"><input type="radio" name="source" value="کچھ اور"><span>کچھ اور</span></label></div><div class="err" hidden></div></fieldset>
+      <div class="field" id="consentBox"><label class="consent"><input type="checkbox" id="consent"><span>میں سمجھتا/سمجھتی ہوں کہ یہ ڈائٹ پلان ڈاکٹر کے مشورے کا متبادل نہیں ہے، اور میں اپنی دوائیں ڈاکٹر کے کہے بغیر بند نہیں کروں گا/کروں گی۔ میری معلومات صرف میرے ڈائٹ پلان کے لیے استعمال ہوں۔</span></label><div class="err" hidden></div></div>
+    </div>
+
+    <div class="nav">
+      <button type="button" class="ghost" id="back" hidden>واپس</button>
+      <button type="button" class="primary" id="next">اگلا</button>
+    </div>
+  </form>
+
+  <section class="card done stack" id="done" dir="rtl" lang="ur" hidden>
+    <h2>شکریہ، آپ کا فارم تیار ہے</h2>
+    <p>واٹس ایپ خود کھل جائے گا اور آپ کے جوابات پہلے سے لکھے ہوں گے۔ بس واٹس ایپ میں <b>Send</b> (بھیجیں) کا بٹن دبا دیں۔ اگر واٹس ایپ نہ کھلے تو نیچے والا بٹن دبائیں۔ میں 24 گھنٹے کے اندر جواب دوں گا۔</p>
+    <a class="btn primary" id="wa" href="#" target="_blank" rel="noopener" hidden>واٹس ایپ پر بھیجیں</a>
+    <button type="button" class="ghost" id="copy">جوابات کاپی کریں</button>
+    <div class="toast" id="toast" role="status"></div>
+    <p class="note" id="noNum" hidden>ڈائٹیشن کا واٹس ایپ نمبر ابھی فارم میں سیٹ نہیں ہوا۔ جوابات کاپی کر کے سیدھا انہیں واٹس ایپ پر بھیج دیں۔</p>
+    <div class="preview" id="preview"></div>
+    <p class="note">یہ فارم آپ کے جوابات کہیں محفوظ نہیں کرتا۔ معلومات صرف اسی وقت مجھ تک پہنچتی ہیں جب آپ واٹس ایپ پر Send دباتے ہیں۔</p>
+    <button type="button" class="ghost" id="edit">جوابات دوبارہ دیکھیں</button>
+  </section>
+</div>
+
+<script>
+// Dietitian WhatsApp number with country code, digits only. Example: "923001234567"
+var DIETITIAN_WHATSAPP = "03021708201";
+
+(function(){
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var cur = 0;
+  var $ = function(id){return document.getElementById(id)};
+  var f = $('f');
+
+  function show(i){
+    cur = i;
+    steps.forEach(function(s,k){s.hidden = k!==i});
+    $('stepLbl').textContent = 'مرحلہ '+(i+1)+' از '+steps.length;
+    $('stepName').textContent = steps[i].getAttribute('data-name');
+    $('bar').style.width = ((i+1)/steps.length*100)+'%';
+    $('back').hidden = i===0;
+    $('next').textContent = i===steps.length-1 ? 'فارم مکمل کریں' : 'اگلا';
+    window.scrollTo(0,0);
+  }
+
+  function setErr(box,msg){
+    var e = box.querySelector('.err'); if(!e) return;
+    e.textContent = msg||''; e.hidden = !msg;
+    box.classList.toggle('bad', !!msg);
+  }
+
+  function validate(step){
+    var ok = true, first = null;
+    function fail(box,msg,el){ setErr(box,msg); ok=false; if(!first) first = el||box; }
+    step.querySelectorAll('fieldset[data-group]').forEach(function(box){
+      var g = box.getAttribute('data-group');
+      if(!box.querySelector('input:checked')) fail(box, g==='radio' ? 'براہ کرم ایک آپشن چنیں۔' : 'کم از کم ایک آپشن چنیں۔', box.querySelector('input'));
+      else setErr(box,'');
+    });
+    step.querySelectorAll('input[type=text],input[type=number],input[type=tel],textarea').forEach(function(el){
+      var box = el.closest('.field'); if(!box) return;
+      var v = el.value.trim();
+      if(el.required && !v){ fail(box,'یہ معلومات ضروری ہے۔',el); return; }
+      if(v && el.type==='number'){
+        var n = parseFloat(v);
+        if(isNaN(n) || (el.min && n<parseFloat(el.min)) || (el.max && n>parseFloat(el.max))){
+          fail(box,'درست قدر لکھیں ('+el.min+' سے '+el.max+' کے درمیان)۔',el); return;
+        }
+      }
+      setErr(box,'');
+    });
+    if(step.querySelector('#consent')){
+      if(!$('consent').checked) fail($('consentBox'),'آگے بڑھنے کے لیے اجازت ضروری ہے۔',$('consent'));
+      else setErr($('consentBox'),'');
+    }
+    if(first && first.focus) first.focus();
+    return ok;
+  }
+
+  // "کوئی نہیں" clears other medical conditions, and vice versa
+  document.querySelectorAll('[data-name="conditions"] input').forEach(function(cb){
+    cb.addEventListener('change',function(){
+      if(!cb.checked) return;
+      document.querySelectorAll('[data-name="conditions"] input').forEach(function(o){
+        if(o!==cb && ((cb.getAttribute('data-none')==='1') || o.getAttribute('data-none')==='1')) o.checked = false;
+      });
+    });
+  });
+
+  function bmi(){
+    var ft = parseFloat($('feet').value), inch = parseFloat($('inches').value)||0, h = (ft*12+inch)*2.54, w = parseFloat($('weight').value), box = $('bmi');
+    if(h>=100 && w>=20){
+      var b = w/Math.pow(h/100,2);
+      box.textContent = 'آپ کا بی ایم آئی: '+b.toFixed(1)+'۔ پلان بناتے وقت میں باقی معلومات بھی دیکھتا ہوں۔';
+      box.hidden = false; return b;
+    }
+    box.hidden = true; return null;
+  }
+  $('feet').addEventListener('input',bmi); $('inches').addEventListener('input',bmi); $('weight').addEventListener('input',bmi);
+
+  function bmrCalc(){
+    var ft=parseFloat($('feet').value), inch=parseFloat($('inches').value)||0, cm=(ft*12+inch)*2.54,
+        kg=parseFloat($('weight').value), age=parseFloat($('age').value), male=radio('gender')==='مرد';
+    if(!(cm>0&&kg>0&&age>0)) return null;
+    // Revised Harris-Benedict equation (Roza & Shizgal, 1984)
+    var bmr = male ? 88.362+13.397*kg+4.799*cm-5.677*age : 447.593+9.247*kg+3.098*cm-4.330*age;
+    var act = radio('activity');
+    var f = act.indexOf('بالکل')===0 ? 1.2 : act.indexOf('ہلکی')===0 ? 1.375 : act.indexOf('درمیانی')===0 ? 1.55 : act.indexOf('زیادہ')===0 ? 1.725 : 1.2;
+    return {bmr:Math.round(bmr), tdee:Math.round(bmr*f), f:f};
+  }
+
+  function checked(name){ return Array.prototype.map.call(document.querySelectorAll('[data-name="'+name+'"] input:checked'),function(x){return x.value}); }
+  function radio(name){ var r=document.querySelector('input[name="'+name+'"]:checked'); return r?r.value:''; }
+  function val(id){ return $(id).value.trim().replace(/\s*\n\s*/g,' '); }
+
+  function buildMessage(){
+    var b = bmi();
+    var L = [];
+    L.push('السلام علیکم ڈائٹیشن حماد، میں غذائی مشاورت کا فارم بھر کر بھیج رہا/رہی ہوں۔');
+    L.push('');
+    L.push('*1. ذاتی معلومات*');
+    L.push('نام: '+val('name'));
+    L.push('عمر: '+val('age')+' سال');
+    L.push('جنس: '+radio('gender'));
+    L.push('شہر: '+val('city'));
+    if(val('phone')) L.push('دوسرا نمبر: '+val('phone'));
+    L.push('');
+    L.push('*2. مسئلہ اور مقصد*');
+    L.push('مسئلہ: '+checked('concern').join('، '));
+    L.push('مقصد: '+val('goal'));
+    L.push('عرصہ: '+radio('duration'));
+    L.push('');
+    L.push('*3. قد اور وزن*');
+    L.push('قد: '+val('feet')+' فٹ '+val('inches')+' انچ');
+    L.push('وزن: '+val('weight')+' کلو'+(b?' (بی ایم آئی '+b.toFixed(1)+')':''));
+    if(val('waist')) L.push('کمر: '+val('waist')+' انچ');
+    var r = bmrCalc();
+    if(r){
+      L.push('_بی ایم آر (ہیرس بینیڈکٹ): '+r.bmr+' کیلوریز_');
+      L.push('_روزانہ ضرورت (سرگرمی کے ساتھ، ×'+r.f+'): '+r.tdee+' کیلوریز_');
+    }
+    L.push('');
+    L.push('*4. صحت*');
+    L.push('بیماریاں: '+checked('conditions').join('، '));
+    L.push('دوائیں: '+val('meds'));
+    if(val('reports')) L.push('رپورٹس: '+val('reports'));
+    if(val('allergy')) L.push('الرجی / پرہیز: '+val('allergy'));
+    L.push('');
+    L.push('*5. کھانا*');
+    L.push('عام دن: '+val('day'));
+    L.push('چائے: '+radio('tea')+'، چینی: '+radio('sugar'));
+    L.push('باہر کا کھانا: '+radio('outside'));
+    L.push('کھانا بنانے والا: '+radio('cook'));
+    L.push('');
+    L.push('*6. روزمرہ*');
+    L.push('سرگرمی: '+radio('activity'));
+    L.push('نیند: '+radio('sleep')+' گھنٹے');
+    L.push('درکار سہولت: '+radio('service'));
+    L.push('رابطے کا وقت: '+radio('when'));
+    L.push('کہاں سے دیکھا: '+radio('source'));
+    L.push('');
+    L.push('اجازت دی: جی ہاں، یہ پلان ڈاکٹر کے مشورے کا متبادل نہیں ہے۔');
+    return L.join('\n');
+  }
+
+  function waNumber(){
+    var d = (DIETITIAN_WHATSAPP||'').replace(/\D/g,'');
+    if(!d) return '';
+    if(d.charAt(0)==='0') d = '92'+d.slice(1);
+    return d;
+  }
+
+  $('next').addEventListener('click',function(){
+    if(!validate(steps[cur])) return;
+    if(cur < steps.length-1){ show(cur+1); return; }
+    var msg = buildMessage();
+    $('preview').textContent = msg;
+    var num = waNumber();
+    if(num){
+      $('wa').href = 'https://wa.me/'+num+'?text='+encodeURIComponent(msg);
+      $('wa').hidden = false; $('noNum').hidden = true;
+      window.location.href = $('wa').href;
+    } else { $('wa').hidden = true; $('noNum').hidden = false; }
+    f.hidden = true; $('done').hidden = false;
+    document.querySelector('.progress').hidden = true;
+    window.scrollTo(0,0);
+  });
+  $('back').addEventListener('click',function(){ if(cur>0) show(cur-1); });
+  $('edit').addEventListener('click',function(){
+    $('done').hidden = true; f.hidden = false; document.querySelector('.progress').hidden = false; show(steps.length-1);
+  });
+  $('copy').addEventListener('click',function(){
+    var t = $('preview').textContent, toast = $('toast');
+    function fallback(){
+      var r = document.createRange(); r.selectNodeContents($('preview'));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      toast.textContent = 'متن منتخب ہو گیا ہے۔ اب کاپی کریں۔';
+    }
+    try{
+      navigator.clipboard.writeText(t).then(function(){ toast.textContent = 'کاپی ہو گیا۔ اب واٹس ایپ میں پیسٹ کر کے بھیج دیں۔'; },fallback);
+    }catch(e){ fallback(); }
+  });
+  show(0);
+})();
+</script>
+
+</body>
+</html>
